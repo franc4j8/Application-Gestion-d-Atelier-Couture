@@ -1,0 +1,34 @@
+create TABLE  proprietaire
+(id int AUTO_INCREMENT PRIMARY KEY NOT null,
+nom varchar(15) not null,
+prenom varchar(15) ,
+adresse varchar(15),
+ code_postal varchar(15),
+ville varchar(15),
+tel varchar(15),
+ KEY `id_vehicule` (`id_vehicule`),
+CONSTRAINT `vehicule_ibfk_1` FOREIGN KEY (`id`) REFERENCES `vehicule` (`id`));
+
+create TABLE modele
+(id int AUTO_INCREMENT PRIMARY KEY NOT null,
+modele varchar(15) not null,
+marque varchar(15) not null,
+puissance varchar(15),
+ carburant varchar(15)
+);
+
+create TABLE vehicule
+(id int AUTO_INCREMENT PRIMARY KEY NOT null,
+immatriculation varchar(15) not null,
+couleur varchar(15),
+kilometrage varchar(15),
+ carburant varchar(15),
+ KEY `id_modele` (`id_modele`),
+  CONSTRAINT `vehicule_ibfk_1` FOREIGN KEY (`id_modele`) REFERENCES `modele` (`id`));
+
+
+
+alter TABLE proprietaire add COLUMNS(
+    id_vehicule int not null ,
+    `id_vehicule` (`id_vehicule`),
+  CONSTRAINT `proprietaire_ibfk_1` FOREIGN KEY (`id_vehicule`) REFERENCES `vehicule` (`id`));
